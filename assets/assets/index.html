@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Kid Phone admin page. Served at /index.html on the Functions domain.
+  Kid Phone admin page. Served at the root URL of the Functions domain (Toolkit root-asset path assets/assets/index.html).
   Vendored Alpine.js 3.17.6 (alpine-3.17.6.min.js)
   sha256 ec12bbfe1107631b4947819a300ba3a10d648ce440902b66e791f97c044c23fe
   Source: https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js
@@ -38,6 +38,8 @@
   button:active { transform:translate(3px,3px); box-shadow:0 0 0 var(--ink); }
   button.primary { background:var(--pink); }
   button.danger { color:var(--bad); }
+  .line { text-align:center; margin:-6px 0 16px; }
+  .line a { display:inline-block; color:var(--ink); font-size:22px; font-weight:700; text-decoration:none; background:var(--yellow); border:3px solid var(--ink); border-radius:999px; padding:4px 18px; box-shadow:3px 3px 0 var(--purple); transform:rotate(-1.5deg); }
   .tabs { display:flex; gap:10px; margin-bottom:8px; }
   .tabs button { flex:1; padding:8px; background:var(--yellow); }
   .tabs button.on { background:var(--purple); color:#fff; }
@@ -64,6 +66,7 @@
   </form>
 
   <div x-show="view==='app'">
+    <p class="line" x-show="kidNumber"><a :href="'tel:' + kidNumber" x-text="'Kid line: ' + fmt(kidNumber)"></a></p>
     <div class="tabs">
       <button :class="{on: tab==='contacts'}" @click="tab='contacts'">Contacts</button>
       <button :class="{on: tab==='settings'}" @click="tab='settings'">Settings</button>
@@ -156,7 +159,7 @@ function app() {
   const blank = () => ({ name: '', number: '', allowIn: true, allowOut: true, ignoreHours: false, previousNumber: '' });
   return {
     view: 'loading', tab: 'contacts', password: '', error: '',
-    contacts: [], settings: null, days: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    contacts: [], settings: null, kidNumber: '', days: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
     saved: {}, rowError: {}, form: blank(), formError: '', settingsError: '',
 
     async api(body) {
@@ -174,7 +177,7 @@ function app() {
     async load() {
       try {
         const j = await this.api({ action: 'get' });
-        this.contacts = j.contacts; this.settings = j.settings; this.view = 'app'; this.error = '';
+        this.contacts = j.contacts; this.settings = j.settings; this.kidNumber = j.kidNumber || ''; this.view = 'app'; this.error = '';
       } catch (e) {
         if (this.view === 'loading') this.view = 'login';
         else if (this.view === 'app') this.error = e.message;

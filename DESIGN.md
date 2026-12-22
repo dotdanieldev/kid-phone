@@ -97,7 +97,7 @@ Voice: `<Say voice="Polly.Joanna-Neural">`.
 
 ## Admin UI
 
-- **Assets (public, they contain no data):** `assets/index.html` and a vendored, pinned `assets/alpine-<version>.min.js`. No CDN and no build step. Mobile first, with a home-screen meta tag.
+- **Assets (public, they contain no data):** `assets/assets/index.html` (the Toolkit path for a root asset, so the page is served at `/`) and a vendored, pinned `assets/alpine-<version>.min.js`. No CDN and no build step. Mobile first, with a home-screen meta tag.
 - **`/api`** (public Function with its own auth): JSON `POST` with `{ action, ... }`. Every request must carry the header `X-KP: 1` and `Content-Type: application/json` (CSRF guard, together with the SameSite cookie).
 - **Actions:**
   - `login {password}` sets the session cookie. A wrong password gets a 401.
@@ -109,6 +109,7 @@ Voice: `<Say voice="Polly.Joanna-Neural">`.
   - Every action except `login` returns 401 without a valid session.
 - **Session:** cookie `__Host-kp_session` = `{expiryMs}.{hex HMAC-SHA256(key, expiryMs)}`, where `key = sha256("kp-session:" + ADMIN_PASSWORD)`. Changing the password signs out everyone. The cookie has no Max-Age/Expires (Twilio rejects lifetimes over 24h), so it is a browser-session cookie; the signed expiry enforces 30 days server-side. Attributes: `HttpOnly; Secure; SameSite=Strict; Path=/`. Compare passwords and MACs with `crypto.timingSafeEqual` over equal-length digests. No lockout, because the password is a random 20+ characters from 1Password.
 - **Screens:**
+  - **Kid line:** after sign-in, the kid phone's own number (from `KID_NUMBER`) is shown under the header as a tap-to-call link.
   - **Contacts:** a list of rows with the name, a formatted number, and three checkboxes (Incoming / Outgoing / Allow during off hours) that save when tapped. Add and edit through a small form. Delete asks for confirmation.
   - **Settings:** a "Phone off" switch with the note "911 and contacts allowed during off hours still go through". The two schedules, each shown as "Off at [time] · Back on at [time] next morning" using `<input type="time">`. Seven "Weekend nights" toggles. Saving shows a small ✓.
 

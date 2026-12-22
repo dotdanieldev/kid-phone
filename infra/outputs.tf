@@ -7,7 +7,7 @@ output "environment_domain" {
 }
 
 output "admin_url" {
-  value = "https://${local.fn_domain}/index.html"
+  value = "https://${local.fn_domain}/"
 }
 
 output "phone_number" {

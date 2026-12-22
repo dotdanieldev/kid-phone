@@ -56,7 +56,7 @@ exports.handler = async (context, event, callback) => {
 
     if (action === 'get') {
       const [contacts, settings] = await Promise.all([store.listContacts(client, sid), store.getSettings(client, sid)]);
-      return reply(200, { ok: true, contacts, settings }, callback);
+      return reply(200, { ok: true, contacts, settings, kidNumber: context.KID_NUMBER }, callback);
     }
 
     if (action === 'putContact') {
