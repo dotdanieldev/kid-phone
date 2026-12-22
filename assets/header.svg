@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Kid Phone</title>
+  <desc id="desc">Colorful hand-drawn lettering and a see-through telephone surrounded by playful confetti.</desc>
+  <!-- Paper and scattered school-folder confetti -->
+  <rect width="1200" height="300" fill="#FFF8E7"/>
+  <g stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M22 44 43 21 51 51Z" fill="#FFD23F"/>
+    <path d="M702 29 728 22 721 48Z" fill="#FF3EA5"/>
+    <path d="M767 244 788 230 791 256Z" fill="#FFD23F"/>
+    <path d="M1134 37 1156 16 1163 45Z" fill="#00C2C7"/>
+    <path d="M55 254 70 240 86 256 102 241" fill="none" stroke="#7B2FF7" stroke-width="7"/>
+    <path d="M643 259q10-14 20 0t20 0 20 0" fill="none" stroke="#00C2C7" stroke-width="7"/>
+    <path d="M1115 248q9-14 18 0t18 0 18 0" fill="none" stroke="#FF3EA5" stroke-width="7"/>
+    <path d="M623 27l9 9m-9 0 9-9M1122 103l10 10m-10 0 10-10" fill="none"/>
+    <circle cx="110" cy="35" r="6" fill="#FF3EA5"/>
+    <circle cx="750" cy="103" r="6" fill="#7B2FF7"/>
+    <circle cx="1094" cy="205" r="6" fill="#FFD23F"/>
+    <circle cx="28" cy="187" r="5" fill="#00C2C7"/>
+  </g>
+  <!-- Bouncy lettering, drawn as paths so no fonts are needed -->
+  <defs>
+    <g id="letters" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 42 21 149 M85 40 25 99 91 150"/>
+      <path d="M116 80 114 149 M117 48l1-1"/>
+      <path d="M185 44 185 149 M181 99q-16-26-35-9-17 16-10 41 8 26 28 20 18-5 21-26"/>
+      <path d="M252 151 257 44q51-9 55 27 3 35-56 34"/>
+      <path d="M337 43 333 150 M334 113q10-31 30-28 15 2 14 21l-2 44"/>
+      <path d="M410 88q-21 0-23 29-2 31 19 34 22 3 25-27 4-31-21-36Z"/>
+      <path d="M447 150 451 88 M450 111q11-28 29-25 16 3 15 22l-2 42"/>
+      <path d="M511 121q31 3 40-14 4-16-13-20-20-4-27 19-9 31 12 42 15 8 29-4"/>
+    </g>
+  </defs>
+  <g transform="translate(64 56) rotate(-2 300 90) scale(1.16)">
+    <use href="#letters" transform="translate(6 7)" stroke="#7B2FF7" stroke-width="24"/>
+    <use href="#letters" stroke="#1A1A1A" stroke-width="25"/>
+    <use href="#letters" stroke="#FFD23F" stroke-width="15"/>
+  </g>
+  <!-- See-through neon phone, with visible circuits and buttons -->
+  <g transform="rotate(7 956 157)" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M849 133q14-27 43-31h125q31 3 45 31l20 82q3 19-18 22H845q-21-3-18-22Z" fill="#00C2C7"/>
+    <path d="M846 191h219l7 25q1 10-11 10H847q-11 0-9-10Z" fill="#7B2FF7"/>
+    <path d="M857 157h35v-17h20m-43 45h32v-14h14m100-31h19v18h27m-41 22h28" fill="none" stroke="#FFF8E7" stroke-width="4"/>
+    <circle cx="870" cy="157" r="4" fill="#FFD23F"/><circle cx="1044" cy="180" r="4" fill="#FFD23F"/>
+    <path d="M899 118h111l12 75H886Z" fill="#FFF8E7"/>
+    <g fill="#FF3EA5" stroke-width="3">
+      <circle cx="921" cy="135" r="7"/><circle cx="949" cy="135" r="7"/><circle cx="977" cy="135" r="7"/>
+      <circle cx="921" cy="155" r="7"/><circle cx="949" cy="155" r="7"/><circle cx="977" cy="155" r="7"/>
+      <circle cx="921" cy="175" r="7"/><circle cx="949" cy="175" r="7"/><circle cx="977" cy="175" r="7"/>
+    </g>
+    <path d="M840 106q-4-25 17-37 34-21 96-20 61 1 98 21 19 10 17 35l-4 18q-2 10-13 9l-30-5q-10-2-9-13l2-14q-24-10-60-10-37 0-60 10l2 14q1 11-9 13l-30 5q-11 1-13-9Z" fill="#FF3EA5"/>
+    <path d="M851 95q11-24 47-31m28-5q54-6 102 10" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+    <path d="M852 112l30-6m141 0 28 6" fill="none" stroke="#7B2FF7" stroke-width="7"/>
+    <path d="M850 204h28m151 0h27" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  </g>
+</svg>

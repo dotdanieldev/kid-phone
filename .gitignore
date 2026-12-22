@@ -1,0 +1,13 @@
+node_modules/
+build/
+.env
+.twiliodeployinfo
+mise.local.toml
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfvars
+.DS_Store
+*.tfplan
+.env.*
+*.pem

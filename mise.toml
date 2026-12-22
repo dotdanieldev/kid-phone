@@ -1,0 +1,62 @@
+min_version = "2026.10.4" # task `secrets` needs this
+
+[settings]
+experimental = true # mise secrets is experimental
+
+[tools]
+node = "24"
+opentofu = "1.13.12"
+fnox = "latest"
+
+# Secrets come from 1Password through fnox (see fnox.toml); each task below
+# receives only the ones it lists. For local use without 1Password, put plain
+# values in mise.local.toml (gitignored) under [env]. Placeholders:
+[env]
+# TWILIO_ACCOUNT_SID = "AC…"   # SUBACCOUNT SID, set via fnox/1Password or mise.local.toml
+# TWILIO_API_KEY = "SK…"       # Standard API key created inside the subaccount
+# TWILIO_API_SECRET = "…"
+
+[secrets.fnox]
+
+[tasks.test]
+description = "Run unit tests"
+run = "node --test"
+
+[tasks.init]
+description = "tofu init"
+secrets = ["TF_VAR_state_passphrase"]
+run = "tofu -chdir=infra init"
+
+[tasks.plan]
+description = "tofu plan"
+secrets = [
+  "TWILIO_ACCOUNT_SID", "TWILIO_API_KEY", "TWILIO_API_SECRET",
+  "TF_VAR_state_passphrase", "TF_VAR_admin_password",
+  "TF_VAR_emergency_customer_name", "TF_VAR_emergency_street", "TF_VAR_emergency_city",
+  "TF_VAR_emergency_region", "TF_VAR_emergency_postal_code",
+]
+run = "tofu -chdir=infra plan"
+
+[tasks.apply]
+description = "tofu apply"
+secrets = [
+  "TWILIO_ACCOUNT_SID", "TWILIO_API_KEY", "TWILIO_API_SECRET",
+  "TF_VAR_state_passphrase", "TF_VAR_admin_password",
+  "TF_VAR_emergency_customer_name", "TF_VAR_emergency_street", "TF_VAR_emergency_city",
+  "TF_VAR_emergency_region", "TF_VAR_emergency_postal_code",
+]
+interactive = true
+run = "tofu -chdir=infra apply"
+
+[tasks.deploy]
+description = "Deploy Function code and assets (code only; Tofu owns the service and env vars)"
+depends = ["test"]
+secrets = ["TWILIO_ACCOUNT_SID", "TWILIO_API_KEY", "TWILIO_API_SECRET", "TF_VAR_state_passphrase"]
+run = "scripts/deploy.sh"
+
+[tasks.ht801]
+description = "Show where the generated HT801 config is"
+run = '''
+echo "$PWD/build/ht801-config.xml"
+echo "Upload it in the HT801 web UI (Maintenance > Upgrade and Provisioning > Config File), then reboot."
+'''

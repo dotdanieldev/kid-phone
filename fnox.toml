@@ -1,0 +1,17 @@
+# Secrets are read from 1Password via fnox (requires the `op` CLI, signed in).
+[providers.op]
+type = "1password"
+vault = "Shared"
+
+# All fields live in the 1Password item "Kid Phone".
+[secrets]
+TWILIO_ACCOUNT_SID = { provider = "op", value = "Kid Phone/twilio-account-sid" } # the SUBACCOUNT SID
+TWILIO_API_KEY = { provider = "op", value = "Kid Phone/twilio-api-key" }
+TWILIO_API_SECRET = { provider = "op", value = "Kid Phone/twilio-api-secret" }
+TF_VAR_state_passphrase = { provider = "op", value = "Kid Phone/state-passphrase" }
+TF_VAR_admin_password = { provider = "op", value = "Kid Phone/password" }
+TF_VAR_emergency_customer_name = { provider = "op", value = "Kid Phone/emergency-name" }
+TF_VAR_emergency_street = { provider = "op", value = "Kid Phone/emergency-street" }
+TF_VAR_emergency_city = { provider = "op", value = "Kid Phone/emergency-city" }
+TF_VAR_emergency_region = { provider = "op", value = "Kid Phone/emergency-region" }
+TF_VAR_emergency_postal_code = { provider = "op", value = "Kid Phone/emergency-postal-code" }
