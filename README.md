@@ -4,6 +4,13 @@
 
 A restricted phone line for the kids: an analog phone behind a Grandstream HT801 v2, with Twilio as the phone service. Calls go only to and from an approved list and only during allowed hours (Central Time). Both parents manage the list from a mobile web page. 911 always works. Full spec: [DESIGN.md](DESIGN.md).
 
+<p align="center">
+  <img src="docs/screenshots/login.png" alt="Sign-in screen" width="250">
+  <img src="docs/screenshots/contacts.png" alt="Contact list with incoming, outgoing and off-hours checkboxes" width="250">
+  <img src="docs/screenshots/settings.png" alt="Settings: phone off switch and school/weekend night schedules" width="250">
+</p>
+<p align="center"><sub>Admin page on a phone (sample data).</sub></p>
+
 ## One-time setup
 
 1. **Twilio:** create a subaccount, then a Standard API key inside it. Note the subaccount SID (`AC...`), key SID (`SK...`) and secret.
