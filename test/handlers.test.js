@@ -94,7 +94,7 @@ test('incoming allowed dials SIP with display name', async () => {
   db.contacts['+14145551234'] = { ...GRANDMA, name: ' Grandma\n' };
   const x = await run(incoming, { From: '+14145551234' });
   assert.match(x, /<Dial timeout="30" callerId="\+14145551234" action="\/incoming-status" callerDisplayName="Grandma">/);
-  assert.match(x, /<Sip>sip:kidphone@kp\.sip\.twilio\.com<\/Sip>/);
+  assert.match(x, /<Sip>sip:kidphone@kp\.sip\.twilio\.com;secure=true<\/Sip>/);
 });
 
 test('incoming phone off gets the closed message', async () => {

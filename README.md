@@ -31,6 +31,9 @@ To change the admin password, update the Kid Phone item's `password` in 1Passwor
 
 - Incoming calls fail: set HT801 parameter P243 to 0.
 - Registration fails over TLS: set P8463 (validate server certificate) to 0 to test.
+- Incoming call rings but drops with an error tone on pickup: send the HT801's syslog (it only uses UDP port 514) to a machine on the LAN and look at the SIP replies. A `488 Not Acceptable Here` means the SRTP settings don't match: Twilio offers SRTP only when the `<Sip>` URI has `;secure=true` (the incoming function adds it). Twilio's alert for this is a misleading 32011.
+- Twilio's alerts show a `192.168.x.x` address: set FXS Port → "SIP REGISTER Contact Header Uses" to WAN Address (P4437=1, in the generated config) and reboot the HT801.
+- No caller ID: the HT801 sends it (Bellcore FSK) between the first and second ring, so let it ring twice; the phone itself needs a caller ID display.
 - Calls to a valid number are ignored: check the dial plan (`911`, `933`, 10 digits, `1` + 10 digits).
 - Caller ID shows only the number: the contact name is sent from the From header, and the phone network may drop it. The number is the fallback.
 

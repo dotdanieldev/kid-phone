@@ -32,6 +32,14 @@
     <!-- NAT Traversal: 2 = No, but send keep-alive -->
     <P52>2</P52>
 
+    <!-- STUN server (Twilio's public one). Used when NAT Traversal is STUN, and for the network check. -->
+    <P76>global.stun.twilio.com:3478</P76>
+
+    <!-- SIP REGISTER Contact Header Uses: 1 = WAN address (from Via received/rport).
+         The LAN default puts the private IP in Contact; Twilio then can't deliver the ACK
+         when the phone answers, logs 32011, and drops the call. -->
+    <P4437>1</P4437>
+
     <!-- SIP User ID -->
     <P35>${sip_username}</P35>
 

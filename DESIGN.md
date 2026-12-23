@@ -81,7 +81,7 @@ Voice: `<Say voice="Polly.Joanna-Neural">`.
 **`/incoming`** is the number's voice URL.
 - `From` is anonymous or can't be normalized to `+1` NANP, or there's no contact, or `allowIn` is false → `<Reject/>`.
 - `phoneOff` or `hours` → Say "Hi! The kids can't take calls right now. Please try again later.", then Hangup. The caller hears the same message for both.
-- Allowed → `<Dial timeout="30" callerId="{From}" callerDisplayName="{contact.name}" action="/incoming-status"><Sip>sip:{SIP_USERNAME}@{SIP_DOMAIN}</Sip></Dial>`. Omit `callerDisplayName` if the name is shorter than 2 characters.
+- Allowed → `<Dial timeout="30" callerId="{From}" callerDisplayName="{contact.name}" action="/incoming-status"><Sip>sip:{SIP_USERNAME}@{SIP_DOMAIN};secure=true</Sip></Dial>`. `secure=true` is required for Twilio to offer SRTP to the HT801; the domain's Secure Media setting covers only calls into Twilio. Omit `callerDisplayName` if the name is shorter than 2 characters.
 
 **`/incoming-status`** is the Dial action URL.
 - `DialCallStatus` is anything but `completed` → Say "Nobody's answering right now. Please try again later.", then Hangup.

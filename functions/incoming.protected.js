@@ -31,7 +31,9 @@ exports.handler = async (context, event, callback) => {
       const attrs = { timeout: 30, callerId: from, action: '/incoming-status' };
       const name = displayName(contact.name);
       if (name) attrs.callerDisplayName = name;
-      twiml.dial(attrs).sip(`sip:${context.SIP_USERNAME}@${context.SIP_DOMAIN}`);
+      // secure=true makes Twilio offer SRTP over TLS. The domain's Secure Media setting covers only
+      // calls into Twilio; without this the offer is plain RTP and the HT801 (SRTP forced) answers 488.
+      twiml.dial(attrs).sip(`sip:${context.SIP_USERNAME}@${context.SIP_DOMAIN};secure=true`);
     } else if (d.reason === 'unknown' || d.reason === 'direction') {
       twiml.reject();
     } else {
